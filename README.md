@@ -16,12 +16,14 @@
 
 <br/><br/>
 
+
 <a href="https://github.com/MohanVamsi237?tab=repositories">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMohanVamsi237&query=%24.public_repos&label=Repositories&style=for-the-badge&color=0e75b6&labelColor=0b1020" alt="Public repositories" />
 </a>
 <a href="https://github.com/MohanVamsi237">
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub--contributions--api.jogruber.de%2Fv4%2FMohanVamsi237%3Fy%3D2026&query=%24.total.2026&label=Contributions%20(2026)&style=for-the-badge&color=7c3aed&labelColor=0b1020" alt="GitHub contributions in 2026" />
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub-contributions-api.jogruber.de%2Fv4%2FMohanVamsi237%3Fy%3D2026&query=%24.total.2026&label=Contributions%20(2026)&style=for-the-badge&color=7c3aed&labelColor=0b1020" alt="GitHub contributions in 2026" />
 </a>
+
 
 </div>
 
