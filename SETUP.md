@@ -1,21 +1,28 @@
-# GitHub profile package — setup
+# GitHub Profile Setup
+
+## Install
 
 1. Extract this ZIP.
-2. Copy the **contents** of the extracted `MohanVamsi237` folder into the root of `https://github.com/MohanVamsi237/MohanVamsi237` (the profile repository). Keep the `.github`, `assets`, `docs`, and `scripts` folders.
-3. Commit and push to the `master` branch. The profile README must be named exactly `README.md` at the repository root.
-4. In **Settings → Pages**, set the source to **GitHub Actions**. The `Deploy Contribution City` workflow will publish the interactive map to `https://mohanvamsi237.github.io/MohanVamsi237/`.
-5. In **Actions**, run **Refresh LeetCode Heatmap** once manually. It also runs daily. If the workflow cannot push, check **Settings → Actions → General → Workflow permissions → Read and write permissions**.
+2. Copy the **contents** of the extracted repository folder into the root of `MohanVamsi237/MohanVamsi237` (the profile repository). Keep the folders such as `assets`, `docs`, `scripts`, and `.github` in their original locations.
+3. Commit and push the files to the `master` branch.
+4. In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+5. In **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions** so the stats workflow can update `assets/github-stats.svg`.
+6. Open **Actions → Refresh GitHub Profile Stats → Run workflow** once. This replaces the initial `—` placeholders with fetched repository count, rolling 365-day contributions, current streak, and all-time maximum streak. The workflow then refreshes daily.
+7. Open **Actions → Deploy Contribution City** and confirm the deployment completes. The interactive city is published at `https://mohanvamsi237.github.io/MohanVamsi237/`.
 
-## What's included
+## What is included
 
-- `README.md`: profile layout, activity cards, tech arsenal, projects, map preview, LeetCode heatmap, exactly four achievements, and social links.
-- `assets/profile-banner.gif`: existing animated banner.
-- `assets/blue-fire.svg`: animated blue-violet fire accent.
-- `assets/contribution-city-preview.svg`: README preview image.
-- `assets/leetcode-heatmap.svg`: static calendar refreshed by the workflow.
-- `docs/`: interactive Three.js contribution city and dynamically loaded LeetCode calendar for GitHub Pages.
-- `.github/workflows/`: Pages deployment and heatmap refresh automation.
+- `README.md` — profile README with the raw LeetCard heatmap and a single-row GitHub stats dashboard.
+- `assets/github-stats.svg` — generated horizontal stats row; includes animated blue flames for streak metrics.
+- `scripts/update_github_stats.py` — fetches the public GitHub repository count and contribution calendar, calculates the rolling 365-day contribution total, current streak, and all-time maximum streak, and writes the SVG only after successful responses.
+- `.github/workflows/refresh-github-stats.yml` — daily and manual refresh workflow.
+- `docs/` — Three.js contribution city with drag rotation, zoom, pan, and optional auto-rotation.
+- `.github/workflows/deploy-pages.yml` — deploys the 3D city to GitHub Pages.
+- `assets/leetcode.svg` and `assets/codechef.svg` — local logo assets so those two icons do not depend on third-party logo image URLs.
 
-## Notes
+## External data services
 
-GitHub README files do not execute arbitrary JavaScript, so the interactive 3D city runs on GitHub Pages and the README links to it. The live city and heatmap depend on public third-party data endpoints; if an endpoint is unavailable, the page shows a fallback message. The initial SVG heatmap is a visual placeholder until the first successful workflow run. Replace project links or descriptions only when you have the exact repository URLs and final details.
+- The LeetCode heatmap is served dynamically by LeetCard using the `ext=heatmap` option. GitHub may cache remote images temporarily.
+- The stats workflow uses the public GitHub user API and `github-contributions-api.jogruber.de`.
+- The 3D city fetches the same public contribution calendar when the page loads. If the contribution API is unavailable, the page shows an error and a Retry control rather than silently displaying a fake city.
+- These public services are external dependencies and can occasionally rate-limit or be unavailable. The stats workflow retries transient fetch failures and keeps the last successful SVG if a refresh fails.

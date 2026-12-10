@@ -1,18 +1,192 @@
-(() => {
-  const host=document.getElementById('city'), loading=document.getElementById('loading');
-  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0b1020); scene.fog=new THREE.Fog(0x0b1020,35,95);
-  const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,150); camera.position.set(24,25,32);
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; host.appendChild(renderer.domElement);
-  scene.add(new THREE.AmbientLight(0x9bbcff,1.25)); const light=new THREE.DirectionalLight(0xc4b5fd,2.2); light.position.set(-12,25,15); scene.add(light);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(90,60),new THREE.MeshStandardMaterial({color:0x0d1730,roughness:.9})); ground.rotation.x=-Math.PI/2; ground.position.y=-.15; scene.add(ground);
-  const grid=new THREE.GridHelper(90,45,0x334477,0x1b2b50); grid.position.y=-.12; scene.add(grid);
-  const city=new THREE.Group(); scene.add(city); const mat=new THREE.MeshStandardMaterial({color:0x2563eb,emissive:0x102b70,metalness:.25,roughness:.4});
-  let yaw=0,pitch=.65,roll=0,zoom=1,drag=false,lastX=0,lastY=0,shift=false,auto=true;
-  function build(values){city.clear();const max=Math.max(1,...values.map(v=>v.count||0));values.forEach((v,i)=>{const x=(i%26-12.5)*1.25,z=(Math.floor(i/26)-6)*1.25;const h=.25+Math.pow((v.count||0)/max,.72)*7.5;const m=new THREE.Mesh(new THREE.BoxGeometry(.82,h,.82),mat.clone());m.material= m.material.clone();m.material.color.setHSL(.58-(h/12)*.08,.78,.42+h/45);m.material.emissive.setHSL(.62,.75,.12+h/60);m.position.set(x,h/2,z);m.castShadow=true;m.receiveShadow=true;city.add(m)});}
-  async function load(){try{const r=await fetch('https://github-contributions-api.jogruber.de/v4/MohanVamsi237?y=last');if(!r.ok)throw Error('GitHub contribution service unavailable');const j=await r.json();build((j.contributions||[]).slice(-364));}catch(e){build(Array.from({length:364},(_,i)=>({count:(i*13+i%9*7)%12})));loading.textContent='Showing illustrative city — live contribution data could not be loaded.';}finally{if(loading)loading.remove();}}
-  function heat(c){const root=document.getElementById('heatmap');root.innerHTML='';const grid=document.createElement('div');grid.className='heatgrid';(c||[]).slice(-364).forEach(d=>{const el=document.createElement('span');el.className='cell';el.dataset.level=Math.min(4,Math.max(0,d.count||0));el.title=`${d.date}: ${d.count} submissions`;grid.appendChild(el)});root.appendChild(grid);}
-  async function loadHeat(){try{const r=await fetch('https://alfa-leetcode-api.onrender.com/B_Mohan_Vamsi/calendar');if(!r.ok)throw Error();const j=await r.json();let raw=j.submissionCalendar||j.calendar||{};let arr=Object.entries(raw).map(([ts,count])=>({date:new Date(Number(ts)*1000).toISOString().slice(0,10),count:Number(count)})).sort((a,b)=>a.date.localeCompare(b.date));heat(arr)}catch(e){document.getElementById('heatmap').textContent='Calendar service unavailable. Visit the LeetCode profile for current activity.'}}
-  host.addEventListener('pointerdown',e=>{drag=true;shift=e.shiftKey;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});host.addEventListener('pointerup',()=>drag=false);host.addEventListener('pointercancel',()=>drag=false);host.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;if(shift)roll+=dx*.008;else{yaw+=dx*.008;pitch=Math.max(.15,Math.min(1.45,pitch+dy*.006))}});host.addEventListener('wheel',e=>{zoom=Math.max(.55,Math.min(1.8,zoom+e.deltaY*.0008))},{passive:true});document.getElementById('rotate').onclick=()=>{auto=!auto;document.getElementById('rotate').textContent=`Auto rotate: ${auto?'on':'off'}`};
-  function animate(){requestAnimationFrame(animate);if(auto&&!drag)yaw+=.0018;city.rotation.set(pitch, yaw, roll);camera.position.set(24/zoom,25/zoom,32/zoom);camera.lookAt(0,1,0);renderer.render(scene,camera)}
-  new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);load();loadHeat();animate();
-})();
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const USER = 'MohanVamsi237';
+const API = `https://github-contributions-api.jogruber.de/v4/${USER}?y=last`;
+const stage = document.getElementById('stage');
+const loading = document.getElementById('loading');
+const errorPanel = document.getElementById('fetch-error');
+const errorText = document.getElementById('fetch-error-text');
+const retryButton = document.getElementById('retry');
+const summary = document.getElementById('summary');
+const updated = document.getElementById('updated');
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x080e1d, 0.035);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 180);
+camera.position.set(15, 16, 23);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+stage.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.055;
+controls.enableRotate = true;
+controls.enableZoom = true;
+controls.enablePan = true;
+controls.minDistance = 9;
+controls.maxDistance = 58;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.target.set(0, 0.8, 0);
+
+scene.add(new THREE.HemisphereLight(0x9bcaff, 0x11162d, 2.0));
+const keyLight = new THREE.DirectionalLight(0x9bdcff, 3.2);
+keyLight.position.set(-10, 20, 12);
+scene.add(keyLight);
+const violetLight = new THREE.PointLight(0x805cff, 65, 55);
+ violetLight.position.set(12, 9, -8);
+scene.add(violetLight);
+const cyanLight = new THREE.PointLight(0x16bfff, 55, 50);
+cyanLight.position.set(-12, 7, 10);
+scene.add(cyanLight);
+
+const city = new THREE.Group();
+scene.add(city);
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 30),
+  new THREE.MeshStandardMaterial({ color: 0x0b1730, metalness: 0.35, roughness: 0.72 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.08;
+city.add(floor);
+const grid = new THREE.GridHelper(58, 58, 0x1c4770, 0x132849);
+grid.position.y = -0.055;
+city.add(grid);
+
+const palette = [0x17243d, 0x164e78, 0x087eae, 0x28b6dc, 0xa78bfa];
+const materials = palette.map((color, i) => new THREE.MeshStandardMaterial({
+  color,
+  emissive: color,
+  emissiveIntensity: i === 0 ? 0.04 : 0.22 + i * 0.07,
+  metalness: 0.32,
+  roughness: 0.38
+}));
+const buildingGeometry = new THREE.BoxGeometry(0.72, 1, 0.72);
+const buildingCount = 371;
+const buckets = palette.map((_, i) => new THREE.InstancedMesh(buildingGeometry, materials[i], buildingCount));
+buckets.forEach(mesh => { mesh.count = 0; city.add(mesh); });
+const dummy = new THREE.Object3D();
+
+function levelFor(count) {
+  if (!count) return 0;
+  if (count <= 2) return 1;
+  if (count <= 5) return 2;
+  if (count <= 9) return 3;
+  return 4;
+}
+
+function normalizeContributions(payload) {
+  if (Array.isArray(payload?.contributions)) return payload.contributions;
+  if (payload?.contributions && typeof payload.contributions === 'object') {
+    return Object.entries(payload.contributions).map(([date, count]) => ({ date, count: Number(count) || 0 }));
+  }
+  throw new Error('The contribution service returned an unexpected data format.');
+}
+
+function dateKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function renderCity(entries) {
+  const byDate = new Map(entries.map(item => [String(item.date).slice(0, 10), Math.max(0, Number(item.count) || 0)]));
+  const end = new Date();
+  end.setHours(0, 0, 0, 0);
+  const start = new Date(end);
+  start.setDate(start.getDate() - 363);
+  start.setDate(start.getDate() - start.getDay());
+
+  const days = [];
+  for (const d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    days.push({ date: dateKey(d), count: byDate.get(dateKey(d)) || 0 });
+  }
+  if (!days.length || days.length > buildingCount) throw new Error('Contribution calendar size was outside the expected range.');
+
+  let total = 0;
+  buckets.forEach(mesh => { mesh.count = 0; });
+  days.forEach((day, index) => {
+    const week = Math.floor(index / 7);
+    const weekday = index % 7;
+    const level = levelFor(day.count);
+    const height = day.count === 0 ? 0.12 : 0.24 + Math.min(day.count, 18) * 0.16;
+    const mesh = buckets[level];
+    const slot = mesh.count++;
+    dummy.position.set((week - 26) * 0.88, height / 2, (weekday - 3) * 0.88);
+    dummy.scale.set(1, height, 1);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(slot, dummy.matrix);
+    total += day.count;
+  });
+  buckets.forEach(mesh => { mesh.instanceMatrix.needsUpdate = true; });
+  summary.textContent = `${total.toLocaleString()} contributions · ${days.length} days visualized`;
+  updated.textContent = `Fetched ${new Date().toLocaleString()}`;
+  loading.hidden = true;
+  errorPanel.hidden = true;
+}
+
+async function loadContributions() {
+  loading.hidden = false;
+  loading.textContent = 'Loading contribution data…';
+  errorPanel.hidden = true;
+  retryButton.disabled = true;
+  retryButton.textContent = 'Loading…';
+  try {
+    const response = await fetch(API, {
+      cache: 'default',
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error(`Contribution API returned HTTP ${response.status}.`);
+    const payload = await response.json();
+    const entries = normalizeContributions(payload);
+    if (!entries.length) throw new Error('The contribution API returned no daily entries.');
+    renderCity(entries);
+  } catch (error) {
+    loading.hidden = true;
+    errorText.textContent = `${error.message} Check the connection and retry.`;
+    errorPanel.hidden = false;
+    summary.textContent = 'Live contribution data is temporarily unavailable.';
+    updated.textContent = 'Fetch failed';
+  } finally {
+    retryButton.disabled = false;
+    retryButton.textContent = 'Retry';
+  }
+}
+
+function resize() {
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+  if (!width || !height) return;
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  renderer.setSize(width, height, false);
+}
+window.addEventListener('resize', resize);
+resize();
+
+ document.getElementById('reset').addEventListener('click', () => {
+  camera.position.set(15, 16, 23);
+  controls.target.set(0, 0.8, 0);
+  controls.update();
+});
+let autoRotate = false;
+const rotateButton = document.getElementById('rotate');
+rotateButton.addEventListener('click', () => {
+  autoRotate = !autoRotate;
+  controls.autoRotate = autoRotate;
+  controls.autoRotateSpeed = 0.65;
+  rotateButton.textContent = `Auto rotate: ${autoRotate ? 'on' : 'off'}`;
+  rotateButton.setAttribute('aria-pressed', String(autoRotate));
+});
+retryButton.addEventListener('click', loadContributions);
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+loadContributions();
