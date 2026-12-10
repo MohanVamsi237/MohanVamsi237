@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 <img src="assets/profile-banner.gif" width="100%" alt="Animated cyan and violet network banner" />
 
@@ -118,7 +118,9 @@ Explore a 3D city where each block represents a day of GitHub activity. Drag to 
 
 <div align="center">
 
-<img src="assets/leetcode-heatmap.svg" width="100%" alt="LeetCode submission calendar heatmap" />
+<a href="https://leetcode.com/u/B_Mohan_Vamsi/">
+  <img src="https://leetcard.jacoblin.cool/B_Mohan_Vamsi?ext=heatmap&theme=dark&cache=0" width="100%" alt="LeetCode submission heatmap" />
+</a>
 
 [View LeetCode profile](https://leetcode.com/u/B_Mohan_Vamsi/)
 
