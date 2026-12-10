@@ -11,18 +11,11 @@
 <br/>
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=38BDF8&center=true&vCenter=true&width=800&lines=Java+Developer+%7C+Problem+Solver;Building+with+code%2C+curiosity+and+consistency;Exploring+AI%2FML+%26+Full-Stack+Development;Always+learning.+Always+building." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=39FF14&center=true&vCenter=true&width=800&lines=Java+Developer+%7C+Problem+Solver;Building+with+code%2C+curiosity+and+consistency;Exploring+AI%2FML+%26+Full-Stack+Development;Always+learning.+Always+building." alt="Typing SVG" />
 </a>
 
 <br/><br/>
 
-
-<a href="https://github.com/MohanVamsi237?tab=repositories">
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMohanVamsi237&query=%24.public_repos&label=Repositories&style=for-the-badge&color=0e75b6&labelColor=0b1020" alt="Public repositories" />
-</a>
-<a href="https://github.com/MohanVamsi237">
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub-contributions-api.jogruber.de%2Fv4%2FMohanVamsi237%3Fy%3D2026&query=%24.total.2026&label=Contributions%20(2026)&style=for-the-badge&color=7c3aed&labelColor=0b1020" alt="GitHub contributions in 2026" />
-</a>
 
 
 </div>
@@ -97,27 +90,49 @@ I'm a Computer Science undergraduate at **Vignan's Institute of Information Tech
 
 ---
 
-## `github_analytics` — My GitHub activity
+## `github_dashboard` — Developer activity
 
 <div align="center">
 
 <a href="https://github.com/MohanVamsi237">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=MohanVamsi237&show_icons=true&count_private=true&hide_border=true&bg_color=0B1020&title_color=38BDF8&icon_color=A78BFA&text_color=CBD5E1&rank_icon=github" alt="Mohan Vamsi's GitHub stats" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&duration=2600&pause=900&color=39FF14&center=true&vCenter=true&width=760&lines=GITHUB+SYSTEM+ONLINE;BUILDING.+COMMITTING.+IMPROVING.;CONSISTENCY+IN+EVERY+COMMIT." alt="Animated neon green GitHub dashboard heading" />
 </a>
-<a href="https://github.com/MohanVamsi237">
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MohanVamsi237&layout=compact&hide_border=true&bg_color=0B1020&title_color=38BDF8&text_color=CBD5E1" alt="Most used languages" />
-</a>
-
-<br/>
-
-<img src="https://streak-stats.demolab.com?user=MohanVamsi237&hide_border=true&background=0B1020&ring=38BDF8&fire=A78BFA&currStreakLabel=38BDF8&sideLabels=CBD5E1&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=94A3B8" alt="GitHub contribution streak" />
 
 <br/><br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=MohanVamsi237&bg_color=0B1020&color=CBD5E1&line=38BDF8&point=A78BFA&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph" />
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/MohanVamsi237?tab=repositories">
+        <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMohanVamsi237&query=%24.public_repos&label=PUBLIC%20REPOSITORIES&style=for-the-badge&logo=github&logoColor=39FF14&color=39FF14&labelColor=0D1117" alt="Live public repositories" />
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/MohanVamsi237">
+        <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub-contributions-api.jogruber.de%2Fv4%2FMohanVamsi237%3Fy%3D2026&query=%24.total.2026&label=CONTRIBUTIONS%20(2026)&style=for-the-badge&logo=github&logoColor=39FF14&color=39FF14&labelColor=0D1117" alt="Live 2026 contributions" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<a href="https://github.com/MohanVamsi237">
+  <img height="180" src="https://github-readme-stats.vercel.app/api?username=MohanVamsi237&show_icons=true&hide_border=true&bg_color=0D1117&title_color=39FF14&icon_color=39FF14&text_color=C9D1D9&rank_icon=github" alt="GitHub profile statistics" />
+</a>
+<a href="https://github.com/MohanVamsi237">
+  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MohanVamsi237&layout=compact&hide_border=true&bg_color=0D1117&title_color=39FF14&text_color=C9D1D9" alt="Most used programming languages" />
+</a>
+
+<br/><br/>
+
+<img src="https://streak-stats.demolab.com?user=MohanVamsi237&hide_border=true&background=0D1117&ring=39FF14&fire=39FF14&currStreakLabel=39FF14&sideLabels=C9D1D9&currStreakNum=39FF14&sideNums=FFFFFF&dates=8B949E" alt="GitHub contribution streak in neon green theme" />
+
+<br/><br/>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=MohanVamsi237&bg_color=0D1117&color=C9D1D9&line=39FF14&point=39FF14&area_color=39FF14&area=true&hide_border=true&custom_title=Contribution%20Activity" width="100%" alt="GitHub contribution activity graph with neon green accents" />
 
 </div>
-
 ---
 
 ## `contribution_snake` — Contribution activity
@@ -131,8 +146,6 @@ I'm a Computer Science undergraduate at **Vignan's Institute of Information Tech
 </picture>
 
 </div>
-
-<sub>The animation is generated by GitHub Actions and published to the `output` branch. Run **Actions → Generate Contribution Snake → Run workflow** once after adding these files. In **Settings → Actions → General**, allow read and write workflow permissions.</sub>
 
 ---
 
